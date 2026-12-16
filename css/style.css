@@ -1,0 +1,388 @@
+/* Variables de colores del sistema */
+:root {
+  --color-primario: #2563eb;
+  --color-secundario: #64748b;
+  --color-exito: #16a34a;
+  --color-error: #dc2626;
+  --color-advertencia: #d97706;
+  --color-fondo: #f1f5f9;
+  --color-blanco: #ffffff;
+  --color-texto: #1e293b;
+}
+
+/* Regla general para calcular bien anchos y rellenos */
+* {
+  box-sizing: border-box;
+}
+
+/* Tipografía base y estilos generales */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  margin: 0;
+  padding: 20px;
+}
+
+.contenedor {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.seccion {
+  background-color: var(--color-blanco);
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* ---------------- BOTONES ---------------- */
+.btn {
+  padding: 10px 16px;
+  font-size: 15px;
+  border: none;
+  border-radius: 5px;
+  color: var(--color-blanco);
+  cursor: pointer;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.btn-primario {
+  background-color: var(--color-primario);
+}
+
+.btn-primario:hover,
+.btn-primario:focus {
+  background-color: #1d4ed8;
+  outline: 2px solid #93c5fd;
+}
+
+.btn-secundario {
+  background-color: var(--color-secundario);
+}
+
+.btn-secundario:hover,
+.btn-secundario:focus {
+  background-color: #475569;
+  outline: 2px solid #cbd5e1;
+}
+
+.btn-peligro {
+  background-color: var(--color-error);
+}
+
+.btn-peligro:hover,
+.btn-peligro:focus {
+  background-color: #b91c1c;
+  outline: 2px solid #fca5a5;
+}
+
+/* ---------------- FORMULARIOS ---------------- */
+.campo {
+  margin-bottom: 15px;
+}
+
+.campo label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.input-texto,
+.select-campo {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  background-color: var(--color-blanco);
+}
+
+.input-texto:focus,
+.select-campo:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+}
+
+/* ---------------- ALERTAS / BADGES ---------------- */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 12px;
+  color: var(--color-blanco);
+  margin-right: 6px;
+}
+
+.badge-alta {
+  background-color: var(--color-error);
+}
+
+.badge-media {
+  background-color: var(--color-advertencia);
+}
+
+.badge-baja {
+  background-color: var(--color-exito);
+}
+
+/* ---------------- TARJETAS (CARDS) ---------------- */
+.tarjetas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  width: 280px;
+  background-color: var(--color-blanco);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 15px;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 6px;
+}
+
+.card p {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   EXTENSIONES DE LAYOUT FLEXBOX / GRID Y DISEÑO ADAPTABLE (UNIDAD 3)
+   ========================================================================== */
+
+/* Header y barra de navegación con Flexbox */
+.cabecera-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.marca-grupo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.marca-grupo h1 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.marca-grupo p {
+  margin: 4px 0 0;
+  color: var(--color-secundario);
+  font-size: 0.9rem;
+}
+
+.menu-principal ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.menu-principal a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+}
+
+.menu-principal a:hover,
+.menu-principal a:focus,
+.menu-principal a[aria-current="page"] {
+  background-color: var(--color-primario);
+  color: var(--color-blanco);
+}
+
+/* Dashboard con CSS Grid */
+.grid-dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.grid-dashboard .card {
+  width: 100%;
+}
+
+.kpi-valor {
+  display: block;
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--color-primario);
+  margin: 8px 0;
+}
+
+/* Formulario adaptable */
+.formulario-rescate fieldset {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.formulario-rescate legend {
+  font-weight: bold;
+  padding: 0 6px;
+}
+
+.grid-campos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.textarea-campo {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  border: 1px solid #94a3b8;
+  border-radius: 5px;
+  background-color: var(--color-blanco);
+}
+
+.textarea-campo:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 5px rgba(37, 99, 235, 0.5);
+}
+
+.opcion-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.acciones-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Tabla dentro de tarjeta y sin desbordamiento horizontal */
+.tabla-envoltura {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.tabla-casos {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.tabla-casos caption {
+  caption-side: top;
+  text-align: left;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: var(--color-secundario);
+}
+
+.tabla-casos th,
+.tabla-casos td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: left;
+}
+
+.tabla-casos thead th {
+  background-color: var(--color-fondo);
+}
+
+.tabla-casos tfoot td {
+  font-weight: bold;
+  background-color: var(--color-fondo);
+}
+
+/* Tablet (<= 992px) */
+@media (max-width: 992px) {
+  .grid-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Móviles (< 768px) */
+@media (max-width: 767.98px) {
+  body {
+    padding: 12px;
+  }
+
+  .cabecera-nav {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .menu-principal,
+  .menu-principal ul {
+    width: 100%;
+  }
+
+  .menu-principal ul {
+    flex-direction: column;
+  }
+
+  .menu-principal a {
+    width: 100%;
+    text-align: center;
+  }
+
+  .grid-dashboard,
+  .grid-campos {
+    grid-template-columns: 1fr;
+  }
+
+  .input-texto,
+  .select-campo,
+  .textarea-campo,
+  .tabla-envoltura,
+  .btn {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .acciones-formulario {
+    flex-direction: column;
+  }
+
+  .btn {
+    margin-right: 0;
+  }
+}
